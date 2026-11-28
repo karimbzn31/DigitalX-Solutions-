@@ -26,7 +26,7 @@ export function FloatingCTA() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-24 right-4 z-50 hidden sm:block"
+          className="fixed bottom-24 right-3 sm:right-4 z-50"
         >
           <motion.div
             animate={{ boxShadow: [
@@ -39,7 +39,7 @@ export function FloatingCTA() {
           >
             <Link
               href="/register"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-violet to-magenta text-star-white text-sm font-medium shadow-lg active:scale-95 transition-transform"
+              className="flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-gradient-to-r from-violet to-magenta text-star-white text-xs sm:text-sm font-medium shadow-lg active:scale-95 transition-transform"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

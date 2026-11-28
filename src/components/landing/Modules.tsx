@@ -315,17 +315,23 @@ export function Modules() {
         </div>
 
         {/* Grid des modules — carrousel horizontal sur mobile */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 pb-4 md:pb-0">
-          {modules.map((mod, index) => (
-            <div key={mod.id} className="shrink-0 w-[84vw] snap-start md:w-auto md:shrink">
-              <ModuleCard
-                mod={mod}
-                index={index}
-                onSelect={setSelectedId}
-              />
-            </div>
-          ))}
+        <div className="relative">
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 pb-4 md:pb-0">
+            {modules.map((mod, index) => (
+              <div key={mod.id} className="shrink-0 w-[78vw] snap-start md:w-auto md:shrink">
+                <ModuleCard
+                  mod={mod}
+                  index={index}
+                  onSelect={setSelectedId}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="md:hidden pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-void to-transparent" />
         </div>
+        <p className="md:hidden text-[11px] text-mist/60 text-center mt-1">
+          Glissez pour voir les 6 modules →
+        </p>
       </div>
 
       {/* Modal détails */}

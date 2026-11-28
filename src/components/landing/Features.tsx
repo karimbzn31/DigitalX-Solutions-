@@ -75,12 +75,20 @@ export function Features() {
         </motion.div>
 
         {/* Mobile: carrousel horizontal (le client glisse s'il veut lire) */}
-        <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-3 pb-4 -mx-4 px-4 scrollbar-none mt-8">
-          {features.map((f) => (
-            <div key={f.title} className="snap-start shrink-0 w-[82vw]">
-              <FeatureCard icon={f.icon} title={f.title} desc={f.desc} />
+        <div className="md:hidden mt-8">
+          <div className="relative">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-4 -mx-4 px-4 scrollbar-none">
+              {features.map((f) => (
+                <div key={f.title} className="snap-start shrink-0 w-[80vw]">
+                  <FeatureCard icon={f.icon} title={f.title} desc={f.desc} />
+                </div>
+              ))}
             </div>
-          ))}
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-void to-transparent" />
+          </div>
+          <p className="text-[11px] text-mist/60 text-center mt-1">
+            {t("swipe.hint")}
+          </p>
         </div>
       </div>
     </section>
