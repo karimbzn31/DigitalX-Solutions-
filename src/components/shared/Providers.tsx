@@ -8,6 +8,8 @@ import { useSearchStore } from "@/store/useSearchStore";
 import { useAppStore } from "@/store/useAppStore";
 import { useCmdK } from "@/hooks/useKeyboard";
 import { useI18nStore } from "@/store/useI18nStore";
+import { DEMO_USER, hasDemoCookie } from "@/lib/demo-mode";
+import { DemoBadge } from "@/components/shared/DemoBadge";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const open = useSearchStore((s) => s.open);
@@ -27,6 +29,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   // Re-fetch le profil utilisateur au chargement (après login/reload)
   useEffect(() => {
+    // Mode démo : on injecte un utilisateur fictif, aucune requête réseau.
+    if (hasDemoCookie()) {
+      setUser(DEMO_USER);
+      return;
+    }
+
     fetch("/api/auth/profile")
       .then((r) => {
         if (!r.ok) throw new Error("Non authentifié");
@@ -72,6 +80,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <PageTransition>{children}</PageTransition>
       </div>
       <SearchModal open={open} onClose={() => setOpen(false)} />
+      <DemoBadge />
     </>
   );
 }

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { NebulaButton } from "@/components/shared/NebulaButton";
 import { useTranslation } from "@/lib/useTranslation";
+import { useAppStore } from "@/store/useAppStore";
+import { DEMO_USER, hasDemoCookie } from "@/lib/demo-mode";
 
 export default function RegisterPage() {
   const { t, isAr } = useTranslation();
@@ -18,6 +20,14 @@ export default function RegisterPage() {
     e.preventDefault();
     setError("");
     if (!name || !email || !password) return;
+
+    // Mode démo : on ne crée aucun compte, on ouvre directement l'espace étudiant.
+    if (hasDemoCookie()) {
+      useAppStore.getState().setUser(DEMO_USER);
+      window.location.href = "/dashboard";
+      return;
+    }
+
     setLoading(true);
 
     const initials = name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);

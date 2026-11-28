@@ -1,7 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { DEMO_COOKIE } from "@/lib/demo-mode";
 
 export async function middleware(request: NextRequest) {
+  // ---- Mode démo -------------------------------------------------------
+  // Cookie posé par /demo. On court-circuite totalement l'authentification
+  // et on ne contacte même pas Supabase (aucune requête réseau inutile).
+  if (request.cookies.get(DEMO_COOKIE)?.value === "1") {
+    return NextResponse.next();
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

@@ -1,8 +1,12 @@
 import { supabaseAdmin, requireAdmin } from "@/lib/api-auth";
+import { isDemoRequest } from "@/lib/demo-server";
+import { demoAdminStats } from "@/lib/demo-data";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  if (await isDemoRequest()) return Response.json(demoAdminStats());
+
   const auth = await requireAdmin();
   if (auth.error) return auth.error;
 

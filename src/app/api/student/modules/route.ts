@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { getAuthenticatedUserWithClient, supabaseAdmin } from "@/lib/api-auth";
+import { isDemoRequest } from "@/lib/demo-server";
+import { demoStudentModules } from "@/lib/demo-data";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  if (await isDemoRequest()) return NextResponse.json(demoStudentModules());
+
   const { user, supabase } = await getAuthenticatedUserWithClient();
   if (!user) return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
 

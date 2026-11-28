@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { useAppStore } from "@/store/useAppStore";
 import { NebulaButton } from "@/components/shared/NebulaButton";
 import { useTranslation } from "@/lib/useTranslation";
+import { DEMO_USER, hasDemoCookie } from "@/lib/demo-mode";
 
 export default function LoginPage() {
   const { t, isAr } = useTranslation();
@@ -19,6 +20,14 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     if (!email || !password) return;
+
+    // Mode démo : n'importe quel identifiant ouvre le dashboard étudiant.
+    if (hasDemoCookie()) {
+      setUser(DEMO_USER);
+      window.location.href = "/dashboard";
+      return;
+    }
+
     setLoading(true);
 
     const { error: signInError } = await supabase.auth.signInWithPassword({

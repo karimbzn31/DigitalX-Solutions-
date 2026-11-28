@@ -6,11 +6,21 @@ import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { NebulaBackground } from "@/components/shared/NebulaBackground";
 import { useAppStore } from "@/store/useAppStore";
+import { DEMO_USER, hasDemoCookie } from "@/lib/demo-mode";
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const user = useAppStore((s) => s.user);
+  const storeUser = useAppStore((s) => s.user);
   const [hydrated, setHydrated] = useState(false);
+  const [demo, setDemo] = useState(false);
+
+  // En démo, on force un utilisateur administrateur fictif : l'espace admin
+  // doit être visitable même si aucune session réelle n'existe.
+  const user = demo ? DEMO_USER : storeUser;
+
+  useEffect(() => {
+    setDemo(hasDemoCookie());
+  }, []);
 
   useEffect(() => {
     if (useAppStore.persist.hasHydrated()) {
@@ -22,17 +32,22 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
-    supabase.auth.getUser().then(({ data: { user: sbUser } }) => {
-      if (!sbUser) {
-        useAppStore.getState().setUser(null);
-        router.replace("/login");
-      }
-    });
-  }, [hydrated, router]);
+    if (!hydrated || demo) return;
+    supabase.auth
+      .getUser()
+      .then(({ data: { user: sbUser } }) => {
+        if (!sbUser) {
+          useAppStore.getState().setUser(null);
+          router.replace("/login");
+        }
+      })
+      .catch(() => {
+        // Supabase injoignable : on ne déconnecte pas brutalement.
+      });
+  }, [hydrated, demo, router]);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || demo) return;
     if (!user) {
       router.replace("/login");
       return;
@@ -40,7 +55,7 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
     if (!user.isAdmin) {
       router.replace("/dashboard");
     }
-  }, [hydrated, user, router]);
+  }, [hydrated, demo, user, router]);
 
   if (!hydrated || !user || !user.isAdmin) {
     return (
