@@ -8,8 +8,9 @@ import { useTranslation } from "@/lib/useTranslation";
 
 /**
  * Présentation du fondateur.
- * Photo attendue : /public/founder.jpg (carrée de préférence, 800x800+).
- * Tant qu'elle n'existe pas, un monogramme s'affiche proprement.
+ * Photo utilisée : /public/images/team/karim-bouziane.jpg
+ * Cadre vertical (3/4) car la photo est un plan en pied.
+ * Pour un cadrage portrait, remplacer par une photo buste et repasser en aspect-square.
  */
 export function Founder() {
   const { t } = useTranslation();
@@ -34,17 +35,17 @@ export function Founder() {
             transition={{ duration: 0.5 }}
             className="mx-auto lg:mx-0 w-full max-w-[280px]"
           >
-            <div className="relative aspect-square rounded-2xl p-[1px] bg-gradient-to-br from-violet/60 via-magenta/40 to-cyan-soft/40">
+            <div className="relative aspect-[3/4] rounded-2xl p-[1px] bg-gradient-to-br from-violet/60 via-magenta/40 to-cyan-soft/40">
               <div className="w-full h-full rounded-2xl overflow-hidden bg-void flex items-center justify-center">
                 {photoError ? (
                   <span className="font-display text-5xl font-bold text-gradient">KB</span>
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src="/founder.jpg"
+                    src="/images/team/karim-bouziane.jpg"
                     alt={t("founder.name")}
                     onError={() => setPhotoError(true)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 )}
               </div>
