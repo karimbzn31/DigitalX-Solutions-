@@ -26,7 +26,7 @@ export function FloatingCTA() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-24 right-4 z-50"
+          className="fixed bottom-24 right-4 z-50 hidden sm:block"
         >
           <motion.div
             animate={{ boxShadow: [

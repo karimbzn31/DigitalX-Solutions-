@@ -88,11 +88,11 @@ function ModuleCard({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-medium text-violet uppercase tracking-wider">
+                <span className="text-[11px] font-medium text-violet uppercase tracking-wider">
                   Module {mod.id}
                 </span>
                 <span className={cn(
-                  "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-medium border",
+                  "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border",
                   levelColor,
                 )}>
                   {LEVEL_ICONS[level] || "🌟"} {level}
@@ -264,7 +264,7 @@ export function Modules() {
   const totalVideos = modules.reduce((sum, m) => sum + m.videos, 0);
 
   return (
-    <section id="modules" className="py-24 lg:py-32 relative overflow-hidden">
+    <section id="modules" className="py-16 sm:py-24 lg:py-32 relative overflow-hidden">
       {/* Background glow */}
       <div className="pointer-events-none absolute top-1/2 left-1/3 w-[600px] h-[600px] rounded-full bg-violet/5 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-magenta/5 blur-[100px]" />

@@ -55,7 +55,7 @@ function CTAGrid() {
 export function CTASection() {
   const { t } = useTranslation();
   return (
-    <section className="relative py-32 overflow-hidden bg-void">
+    <section className="relative py-20 sm:py-32 overflow-hidden bg-void">
       {/* Background glow */}
       <div
         className="absolute inset-0 pointer-events-none"

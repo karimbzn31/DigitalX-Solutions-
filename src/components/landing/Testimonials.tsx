@@ -21,7 +21,7 @@ const itemVariants = {
 export function Testimonials() {
   const { t } = useTranslation();
   return (
-    <section className="py-24 lg:py-32 bg-surface/30 overflow-hidden">
+    <section className="py-16 sm:py-24 lg:py-32 bg-surface/30 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={t("testimonials.eyebrow")}

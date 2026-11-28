@@ -283,7 +283,7 @@ export function Hero() {
               </div>
             ))}
           </div>
-          <p className="text-[10px] md:text-xs text-mist/30 text-center mt-5">
+          <p className="text-[11px] md:text-xs text-mist/30 text-center mt-5">
             {t("hero.plusOutils")}
           </p>
         </motion.div>
