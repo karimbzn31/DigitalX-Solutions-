@@ -18,7 +18,7 @@ export function ModuleZero() {
   const { t } = useTranslation();
   const words = WORD_KEYS.map((k) => t(k));
   return (
-    <section className="relative py-16 sm:py-24 lg:py-32 overflow-hidden">
+    <section className="relative py-12 sm:py-24 lg:py-32 overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(124,92,255,0.06) 0%, transparent 60%)" }}

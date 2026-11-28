@@ -15,7 +15,7 @@ export function WhyUs() {
   ];
 
   return (
-    <section className="py-16 sm:py-24 lg:py-32">
+    <section className="py-12 sm:py-24 lg:py-32">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={t("whyUs.eyebrow")}

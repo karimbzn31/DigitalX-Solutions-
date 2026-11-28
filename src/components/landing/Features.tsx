@@ -47,7 +47,7 @@ export function Features() {
     desc: t(f.descKey),
   }));
   return (
-    <section id="formation" className="py-16 sm:py-24 lg:py-32">
+    <section id="formation" className="py-12 sm:py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={t("features.eyebrow")}

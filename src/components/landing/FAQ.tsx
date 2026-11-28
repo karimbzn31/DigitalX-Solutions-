@@ -7,7 +7,7 @@ import { faqData } from "@/lib/mock-data";
 
 export function FAQ() {
   return (
-    <section className="py-16 sm:py-24 lg:py-32 bg-surface/30">
+    <section className="py-12 sm:py-24 lg:py-32 bg-surface/30">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <SectionHeader
           eyebrow="Questions"

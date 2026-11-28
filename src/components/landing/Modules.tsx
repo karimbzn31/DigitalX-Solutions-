@@ -55,7 +55,7 @@ function ModuleCard({
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
       onClick={() => onSelect(mod.id)}
-      className="group relative overflow-hidden rounded-xl border border-white/[0.07] bg-surface/70 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 cursor-pointer"
+      className="group relative h-full overflow-hidden rounded-xl border border-white/[0.07] bg-surface/70 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 cursor-pointer"
     >
       {/* Glow radial au hover */}
       <div
@@ -264,7 +264,7 @@ export function Modules() {
   const totalVideos = modules.reduce((sum, m) => sum + m.videos, 0);
 
   return (
-    <section id="modules" className="py-16 sm:py-24 lg:py-32 relative overflow-hidden">
+    <section id="modules" className="py-12 sm:py-24 lg:py-32 relative overflow-hidden">
       {/* Background glow */}
       <div className="pointer-events-none absolute top-1/2 left-1/3 w-[600px] h-[600px] rounded-full bg-violet/5 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-magenta/5 blur-[100px]" />

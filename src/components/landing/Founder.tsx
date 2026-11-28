@@ -31,7 +31,7 @@ export function Founder() {
   ];
 
   return (
-    <section className="py-16 sm:py-24 lg:py-32 relative overflow-hidden">
+    <section className="py-12 sm:py-24 lg:py-32 relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ background: "radial-gradient(ellipse at 20% 40%, rgba(124,92,255,0.07) 0%, transparent 55%)" }}
