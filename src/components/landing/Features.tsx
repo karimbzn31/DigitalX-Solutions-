@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Zap, Rocket, Bot, Briefcase, Infinity as InfinityIcon } from "lucide-react";
+import { Sparkles, Zap, Rocket, Network, Briefcase, Infinity as InfinityIcon } from "lucide-react";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { useTranslation } from "@/lib/useTranslation";
 import { MagneticCard } from "@/components/shared/MagneticCard";
@@ -11,7 +11,7 @@ const FEATURE_KEYS = [
   { icon: Sparkles, titleKey: "features.f1t" as const, descKey: "features.f1d" as const },
   { icon: Zap, titleKey: "features.f2t" as const, descKey: "features.f2d" as const },
   { icon: Rocket, titleKey: "features.f3t" as const, descKey: "features.f3d" as const },
-  { icon: Bot, titleKey: "features.f4t" as const, descKey: "features.f4d" as const },
+  { icon: Network, titleKey: "features.f4t" as const, descKey: "features.f4d" as const },
   { icon: Briefcase, titleKey: "features.f5t" as const, descKey: "features.f5d" as const },
   { icon: InfinityIcon, titleKey: "features.f6t" as const, descKey: "features.f6d" as const },
 ];
