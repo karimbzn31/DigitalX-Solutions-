@@ -1,35 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useTranslation } from "@/lib/useTranslation";
 import { FOUNDER_PHOTO, WHATSAPP_NUMBER, whatsappHref } from "@/lib/site-config";
 
-const DISMISS_KEY = "dx-founder-bubble-hidden";
-
-/**
- * Bulle flottante du fondateur, en bas à droite.
- * Fermable : le choix est mémorisé pour la session du navigateur.
- */
 export function FounderBubble() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(true);
   const [photoError, setPhotoError] = useState(false);
-
-  useEffect(() => {
-    setHidden(localStorage.getItem(DISMISS_KEY) === "1");
-  }, []);
-
-  function dismiss() {
-    localStorage.setItem(DISMISS_KEY, "1");
-    setHidden(true);
-    setOpen(false);
-  }
-
-  if (hidden) return null;
 
   return (
     <div className="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-3">
@@ -74,22 +55,15 @@ export function FounderBubble() {
               {t("bubble.texte")}
             </p>
 
-            <div className="p-4 pt-3 flex flex-col gap-2">
+            <div className="p-4 pt-3">
               <a
                 href={whatsappHref()}
                 target={WHATSAPP_NUMBER ? "_blank" : undefined}
                 rel={WHATSAPP_NUMBER ? "noopener noreferrer" : undefined}
-                className="w-full text-center text-xs font-medium px-3 py-2 rounded-lg bg-gradient-to-r from-violet to-magenta text-star-white hover:opacity-90 transition-opacity"
+                className="block w-full text-center text-xs font-medium px-3 py-2.5 rounded-lg bg-gradient-to-r from-violet to-magenta text-star-white hover:opacity-90 transition-opacity"
               >
                 {WHATSAPP_NUMBER ? t("bubble.whatsapp") : t("bubble.contact")}
               </a>
-              <button
-                type="button"
-                onClick={dismiss}
-                className="text-[10px] text-mist/60 hover:text-mist transition-colors"
-              >
-                {t("bubble.masquer")}
-              </button>
             </div>
           </motion.div>
         )}
