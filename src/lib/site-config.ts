@@ -6,7 +6,7 @@
  *    Tant que la valeur est vide, le bouton renvoie vers /contact.
  */
 
-export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_NUMBER = "213798323776";
 
 export const WHATSAPP_MESSAGE =
   "Bonjour Karim, j'ai une question sur l'académie.";
