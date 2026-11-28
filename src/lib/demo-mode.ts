@@ -46,10 +46,10 @@ export function isNetworkError(message?: string | null): boolean {
 
 export const DEMO_USER: User = {
   id: "00000000-0000-0000-0000-000000000000",
-  name: "Visiteur Démo",
-  initials: "VD",
-  email: "demo@laiacademie.test",
-  isAdmin: true,
+  name: "Étudiant",
+  initials: "ET",
+  email: "etudiant@laiacademie.test",
+  isAdmin: false,
   level: "Intermédiaire",
   totalProgress: 62,
   videosWatched: 18,
