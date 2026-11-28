@@ -74,10 +74,10 @@ export function Features() {
           ))}
         </motion.div>
 
-        {/* Mobile: scroll horizontal */}
-        <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 scrollbar-none mt-4">
+        {/* Mobile: empilé (les 6 cartes visibles, pas de défilement caché) */}
+        <div className="md:hidden space-y-3 mt-8">
           {features.map((f) => (
-            <div key={f.title} className="snap-start shrink-0 w-[80vw]">
+            <div key={f.title}>
               <FeatureCard icon={f.icon} title={f.title} desc={f.desc} />
             </div>
           ))}
