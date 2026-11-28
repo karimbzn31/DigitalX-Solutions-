@@ -50,7 +50,7 @@ export function Footer() {
                 <Link
                   key={s.name}
                   href={s.href}
-                  className="text-sm text-mist hover:text-violet transition-colors"
+                  className="inline-block py-1 text-sm text-mist hover:text-violet transition-colors"
                 >
                   {s.name}
                 </Link>
@@ -66,7 +66,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {links.map((item) => (
                   <li key={item.label}>
-                    <Link href={item.href} className="text-sm text-mist hover:text-star-white transition-colors">
+                    <Link href={item.href} className="inline-block py-1 text-sm text-mist hover:text-star-white transition-colors">
                       {item.label}
                     </Link>
                   </li>
@@ -76,7 +76,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 pb-16 sm:pb-0 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-mist">
             &copy; {new Date().getFullYear()} DigitalXSolutions Academy
           </p>
