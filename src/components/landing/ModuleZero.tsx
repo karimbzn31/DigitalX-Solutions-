@@ -65,7 +65,7 @@ export function ModuleZero() {
         </div>
 
         {/* Bloc 3 — Pourquoi nous */}
-        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
+        <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -94,24 +94,6 @@ export function ModuleZero() {
                   </div>
                 </div>
               ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: 0.45 }}
-            className="flex items-center justify-center"
-          >
-            <div className="w-full p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-violet/20 via-violet/10 to-magenta/10 border border-violet/30 text-center">
-              <p className="text-sm text-mist mb-3">Imagines une fois nos formations terminées...</p>
-              <p className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-gradient leading-none mb-4">
-                500 000 DA
-              </p>
-              <p className="text-sm text-mist leading-relaxed">
-                {t("moduleZero.revenu")}
-              </p>
             </div>
           </motion.div>
         </div>
