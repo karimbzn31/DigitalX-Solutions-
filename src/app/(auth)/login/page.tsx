@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { useAppStore } from "@/store/useAppStore";
 import { NebulaButton } from "@/components/shared/NebulaButton";
 import { useTranslation } from "@/lib/useTranslation";
-import { DEMO_USER, hasDemoCookie } from "@/lib/demo-mode";
+import { DEMO_USER, hasDemoCookie, enableDemoCookie, isNetworkError } from "@/lib/demo-mode";
 
 export default function LoginPage() {
   const { t, isAr } = useTranslation();
@@ -30,15 +30,27 @@ export default function LoginPage() {
 
     setLoading(true);
 
-    const { error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    let signInError: { message?: string } | null = null;
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      signInError = error;
+    } catch (err) {
+      // Erreur réseau remontée en exception (base injoignable).
+      signInError = { message: err instanceof Error ? err.message : "Failed to fetch" };
+    }
 
     setLoading(false);
 
     if (signInError) {
-      setError(signInError.message);
+      // La base ne répond pas → on ouvre la visite libre au lieu de bloquer.
+      if (isNetworkError(signInError.message)) {
+        enableDemoCookie();
+        setUser(DEMO_USER);
+        window.location.href = "/dashboard";
+        return;
+      }
+      setError(signInError.message || "Connexion impossible");
       return;
     }
 

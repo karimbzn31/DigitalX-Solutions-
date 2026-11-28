@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { NebulaButton } from "@/components/shared/NebulaButton";
 import { useTranslation } from "@/lib/useTranslation";
 import { useAppStore } from "@/store/useAppStore";
-import { DEMO_USER, hasDemoCookie } from "@/lib/demo-mode";
+import { DEMO_USER, hasDemoCookie, enableDemoCookie } from "@/lib/demo-mode";
 
 export default function RegisterPage() {
   const { t, isAr } = useTranslation();
@@ -32,11 +32,28 @@ export default function RegisterPage() {
 
     const initials = name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
 
-    const res = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password, name, initials }),
-    });
+    let res: Response;
+    try {
+      res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, name, initials }),
+      });
+    } catch {
+      // Base injoignable → visite libre plutôt qu'un blocage.
+      enableDemoCookie();
+      useAppStore.getState().setUser(DEMO_USER);
+      window.location.href = "/dashboard";
+      return;
+    }
+
+    if (!res.ok && res.status >= 500) {
+      // Supabase est en erreur : on n'insiste pas, on ouvre la visite libre.
+      enableDemoCookie();
+      useAppStore.getState().setUser(DEMO_USER);
+      window.location.href = "/dashboard";
+      return;
+    }
 
     const data = await res.json();
 

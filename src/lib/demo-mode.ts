@@ -27,6 +27,23 @@ export function clearDemoCookie(): void {
   document.cookie = `${DEMO_COOKIE}=; path=/; max-age=0; samesite=lax`;
 }
 
+/** Pose le cookie de visite libre (7 jours). */
+export function enableDemoCookie(): void {
+  if (typeof document === "undefined") return;
+  document.cookie = `${DEMO_COOKIE}=1; path=/; max-age=${60 * 60 * 24 * 7}; samesite=lax`;
+}
+
+/**
+ * Vrai si l'erreur vient d'un problème réseau (base injoignable),
+ * et non d'un mauvais mot de passe.
+ */
+export function isNetworkError(message?: string | null): boolean {
+  if (!message) return false;
+  return /failed to fetch|networkerror|load failed|fetch failed|network request failed/i.test(
+    message
+  );
+}
+
 export const DEMO_USER: User = {
   id: "00000000-0000-0000-0000-000000000000",
   name: "Visiteur Démo",
