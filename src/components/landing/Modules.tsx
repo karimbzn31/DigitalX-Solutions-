@@ -314,15 +314,16 @@ export function Modules() {
           </motion.div>
         </div>
 
-        {/* Grid des modules */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        {/* Grid des modules — carrousel horizontal sur mobile */}
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 pb-4 md:pb-0">
           {modules.map((mod, index) => (
-            <ModuleCard
-              key={mod.id}
-              mod={mod}
-              index={index}
-              onSelect={setSelectedId}
-            />
+            <div key={mod.id} className="shrink-0 w-[84vw] snap-start md:w-auto md:shrink">
+              <ModuleCard
+                mod={mod}
+                index={index}
+                onSelect={setSelectedId}
+              />
+            </div>
           ))}
         </div>
       </div>
