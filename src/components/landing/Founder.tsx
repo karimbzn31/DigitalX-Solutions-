@@ -8,9 +8,8 @@ import { useTranslation } from "@/lib/useTranslation";
 
 /**
  * Présentation du fondateur.
- * Photo utilisée : /public/images/team/karim-bouziane.jpg
- * Cadre vertical (3/4) car la photo est un plan en pied.
- * Pour un cadrage portrait, remplacer par une photo buste et repasser en aspect-square.
+ * Photo utilisée : /public/images/team/karim-bouziane-portrait.jpg (plan en pied, 9:16)
+ * Cadre vertical (3/4) + object-top : on garde la tête et le buste, on coupe les pieds.
  */
 export function Founder() {
   const { t } = useTranslation();
@@ -42,7 +41,7 @@ export function Founder() {
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src="/images/team/karim-bouziane.jpg"
+                    src="/images/team/karim-bouziane-portrait.jpg"
                     alt={t("founder.name")}
                     onError={() => setPhotoError(true)}
                     className="w-full h-full object-cover object-top"
